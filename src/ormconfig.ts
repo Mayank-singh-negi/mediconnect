@@ -13,6 +13,7 @@ import { RecordAccessLog } from './entities/record-access-log.entity';
 import { Reminder } from './entities/reminder.entity';
 import { Notification } from './entities/notification.entity';
 import { AuditLog } from './entities/audit-log.entity';
+import { PatientSignupOtp } from './entities/patient-signup-otp.entity';
 
 const useSqlite = process.env.DB_TYPE === 'sqlite' || !process.env.DB_HOST;
 
@@ -23,6 +24,7 @@ const config: DataSourceOptions = useSqlite
       entities: [
         User,
         Patient,
+        PatientSignupOtp,
         Doctor,
         Clinic,
         Slot,
@@ -48,6 +50,7 @@ const config: DataSourceOptions = useSqlite
       entities: [
         User,
         Patient,
+        PatientSignupOtp,
         Doctor,
         Clinic,
         Slot,

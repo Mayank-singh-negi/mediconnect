@@ -26,7 +26,7 @@ describe('AuthService', () => {
       findByEmail: jest.fn(),
       createUser: jest.fn(),
     };
-    const service = new AuthService(usersService as any);
+    const service = new AuthService(usersService as any, {} as any, {} as any, {} as any);
 
     await expect(service.register('admin@example.com', 'strong-password', 'admin' as any))
       .rejects.toThrow('Admin accounts must use the bootstrap flow');
@@ -41,7 +41,7 @@ describe('AuthService', () => {
       countByRole: jest.fn().mockResolvedValue(0),
       createUser: jest.fn().mockResolvedValue({ id: 'admin-1', email: 'admin@example.com', role: 'admin' }),
     };
-    const service = new AuthService(usersService as any);
+    const service = new AuthService(usersService as any, {} as any, {} as any, {} as any);
 
     const result = await service.registerAdmin('ADMIN@example.com', 'strong-password', 'b'.repeat(32));
 
@@ -56,7 +56,7 @@ describe('AuthService', () => {
       findByEmail: jest.fn(),
       createUser: jest.fn(),
     };
-    const service = new AuthService(usersService as any);
+    const service = new AuthService(usersService as any, {} as any, {} as any, {} as any);
 
     await expect(service.registerAdmin('admin@example.com', 'strong-password', 'b'.repeat(32)))
       .rejects.toThrow('An admin account already exists');
