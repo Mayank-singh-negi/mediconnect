@@ -26,4 +26,11 @@ export class SlotsController {
   async getAvailableSlotsForDoctor(@Param('doctorId') doctorId: string) {
     return this.slotsService.getAvailableSlotsForDoctor(doctorId);
   }
+
+  @Get('patients/doctors')
+  @Roles('patient')
+  async listDoctors(@Request() req: any) {
+    const specialization = req.query?.specialization;
+    return this.slotsService.listDoctors(specialization);
+  }
 }

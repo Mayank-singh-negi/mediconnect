@@ -35,6 +35,9 @@ export class MedicalRecord {
   @Column({ type: 'text', nullable: true })
   extractedText: string;
 
+  @Column({ type: 'varchar', default: 'processing' })
+  processingStatus: 'processing' | 'tagged' | 'failed';
+
   @CreateDateColumn()
   createdAt: Date;
 }

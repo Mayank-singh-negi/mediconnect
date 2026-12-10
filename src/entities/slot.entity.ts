@@ -8,10 +8,10 @@ export class Slot {
   @Column('uuid')
   doctorId: string;
 
-  @Column({ type: 'datetime' })
+  @Column()
   startTime: Date;
 
-  @Column({ type: 'datetime' })
+  @Column()
   endTime: Date;
 
   @Column({ type: 'varchar', default: 'available' })

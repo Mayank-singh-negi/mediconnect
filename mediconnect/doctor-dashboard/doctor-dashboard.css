@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#doctor-dashboard-root,
+#doctor-dashboard-root * {
+  box-sizing: border-box;
+}
+
+#doctor-dashboard-root {
+  min-height: 100vh;
+  color: #1b2420;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: #f4f6f4;
+}

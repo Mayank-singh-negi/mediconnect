@@ -1,4 +1,4 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { Queue } from 'bullmq';
 import IORedis from 'ioredis';
 
@@ -12,6 +12,7 @@ export interface RecordProcessingJobData {
 @Injectable()
 export class RecordProcessingQueue implements OnModuleInit {
   private queue?: Queue<RecordProcessingJobData>;
+  private readonly logger = new Logger(RecordProcessingQueue.name);
 
   async onModuleInit() {
     if (process.env.USE_REDIS !== 'true') {
@@ -28,7 +29,12 @@ export class RecordProcessingQueue implements OnModuleInit {
     try {
       await connection.connect();
       this.queue = new Queue<RecordProcessingJobData>('record-processing', { connection });
-    } catch {
+    } catch (error) {
+      this.logger.warn(
+        `Redis queue unavailable; record processing will run inline: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
       this.queue = undefined;
     }
   }
@@ -44,7 +50,12 @@ export class RecordProcessingQueue implements OnModuleInit {
         backoff: { type: 'exponential', delay: 2000 },
       });
       return true;
-    } catch {
+    } catch (error) {
+      this.logger.warn(
+        `Unable to enqueue record ${data.id}; it will be processed inline: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
       return false;
     }
   }

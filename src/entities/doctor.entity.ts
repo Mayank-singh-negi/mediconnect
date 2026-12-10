@@ -22,4 +22,7 @@ export class Doctor {
 
   @Column({ nullable: true })
   createdByAdminId: string;
+
+  @Column({ default: true })
+  active: boolean;
 }

@@ -1,0 +1,36 @@
+#patient-dashboard-root,
+#patient-dashboard-root * {
+  box-sizing: border-box;
+}
+
+#patient-dashboard-root {
+  color: #1b2420;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+#patient-dashboard-root button {
+  font: inherit;
+}
+
+#patient-dashboard-root input,
+#patient-dashboard-root select {
+  font: inherit;
+}
+
+@media (max-width: 760px) {
+  #patient-dashboard-root > .patient-dashboard-app > div[style*="display: flex"] {
+    flex-direction: column !important;
+  }
+
+  #patient-dashboard-root > .patient-dashboard-app > div[style*="display: flex"] > div[style*="width: 232px"] {
+    width: 100% !important;
+    padding: 14px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid #e4e9e5;
+  }
+
+  #patient-dashboard-root > .patient-dashboard-app > div[style*="display: flex"] > div[style*="max-width: 920px"] {
+    max-width: none !important;
+    padding: 20px 16px !important;
+  }
+}

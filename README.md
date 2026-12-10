@@ -1,26 +1,44 @@
-# MediConnect Backend
+# MediConnect
 
-Development notes
+The repository contains three apps: the NestJS API at the repository root, the patient/doctor site in `mediconnect/`, and the separately deployable admin panel in `admin-panel/`.
 
-Start services with Docker Compose:
+## Backend
+
+For Docker Compose, copy `.env.example` to `.env`, replace the placeholder secrets, then start the services:
 
 ```bash
 docker compose up --build
 ```
 
-Local dev without Docker (requires Postgres + Redis running and dependencies installed):
+For local development without Docker, install dependencies and start the API. It defaults to SQLite; set `DB_HOST` and the other database variables to use PostgreSQL. Redis is optional unless `USE_REDIS=true`.
 
 ```bash
 npm install
 npm run start:dev
 ```
 
-Copy `.env.example` to `.env` and replace both placeholder secrets with random values of at least 32 characters. Set `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` to a Brevo API key and verified sender address to enable patient email OTP signup. Public registration supports only patient and doctor accounts. Create the first admin once with `POST /auth/bootstrap-admin` using the configured `ADMIN_BOOTSTRAP_TOKEN`; later admin bootstrap attempts are rejected.
+Set `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` to a Brevo API key and verified sender address to enable patient email OTP signup. Public registration supports only patient and doctor accounts. Admin OTP is limited to `ADMIN_LOGIN_EMAIL`; the first successful OTP verification creates that admin account if needed. The one-time `POST /auth/bootstrap-admin` flow is also restricted by `ADMIN_BOOTSTRAP_TOKEN`.
 
-Quick test: upload a file to the records endpoint (replace `$TOKEN`):
+## Frontends
+
+Each Vite app is installed and built from its own directory. Set `VITE_API_URL` to the backend URL when deploying; configure `CORS_ORIGINS` on the backend with the frontend origins.
 
 ```bash
-curl -X POST -H "Authorization: Bearer $TOKEN" -F "file=@/path/to/file.pdf" -F "patientId=<patient-uuid>" -F "uploadedBy=patient" http://localhost:3000/records/upload
+cd mediconnect
+npm install
+npm run start
+npm run build
 ```
+
+```bash
+cd admin-panel
+npm install
+npm run dev
+npm run build
+```
+
+Use `mediconnect/` and `admin-panel/` as the respective Vercel project roots. Admin dashboard data/actions are still mock-driven; the admin OTP login is connected to the backend.
+
+Run the backend health smoke test with `npm run smoke` while the API is running. A patient can upload their own record without a `patientId`; doctor uploads require an authorized patient ID.
 
 Uploaded files are stored in `uploads/` and are processed by an in-process worker that runs OCR/tagging/embedding stubs.

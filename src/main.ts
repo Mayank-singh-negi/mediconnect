@@ -26,7 +26,12 @@ async function getAvailablePort(startPort: number) {
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  app.enableCors();
+  const corsOrigins = (process.env.CORS_ORIGINS
+    ?? 'http://localhost:5173,http://localhost:5174')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  app.enableCors({ origin: corsOrigins });
 
   const configuredPort = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
   const port = await getAvailablePort(configuredPort);

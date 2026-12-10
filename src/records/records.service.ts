@@ -1,6 +1,6 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, Not, Repository } from 'typeorm';
 import { MedicalRecord } from '../entities/medical-record.entity';
 import { RecordAccessLog } from '../entities/record-access-log.entity';
 import { Appointment } from '../entities/appointment.entity';
@@ -9,6 +9,8 @@ import { RecordProcessingQueue } from './record-processing.queue';
 
 @Injectable()
 export class RecordsService {
+  private readonly logger = new Logger(RecordsService.name);
+
   constructor(
     @InjectRepository(MedicalRecord)
     private readonly recordsRepo: Repository<MedicalRecord>,
@@ -39,7 +41,12 @@ export class RecordsService {
           extractedText: (saved as any).extractedText,
         });
       }
-    } catch {
+    } catch (error) {
+      this.logger.warn(
+        `Record queue unavailable; processing record ${String((saved as any).id)} inline: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
       await this.processor.process({
         id: (saved as any).id,
         patientId: (saved as any).patientId,
@@ -58,7 +65,7 @@ export class RecordsService {
     }
 
     const hasValidAppointment = await this.dataSource.getRepository(Appointment).findOne({
-      where: { doctorId, patientId: record.patientId },
+      where: { doctorId, patientId: record.patientId, status: Not('cancelled') },
     });
 
     if (!hasValidAppointment) {
@@ -73,5 +80,38 @@ export class RecordsService {
     await this.accessLogRepo.save(log as any);
 
     return record;
+  }
+
+  async createRecordForDoctor(doctorId: string, patientId: string, payload: Partial<MedicalRecord>) {
+    const appointment = await this.dataSource.getRepository(Appointment).findOne({
+      where: { doctorId, patientId, status: Not('cancelled') },
+    });
+    if (!appointment) {
+      throw new ForbiddenException('Doctor is not authorized to add records for this patient');
+    }
+
+    return this.createRecord({
+      ...payload,
+      patientId,
+      uploadedBy: 'doctor',
+      source: 'mediconnect',
+    });
+  }
+
+  async listForPatient(patientId: string) {
+    return this.recordsRepo.find({
+      where: { patientId },
+      order: { createdAt: 'DESC' },
+    });
+  }
+
+  async listAccessLogForPatient(patientId: string) {
+    const records = await this.recordsRepo.find({ where: { patientId } });
+    const recordIds = records.map((record) => record.id);
+    if (recordIds.length === 0) return [];
+    return this.accessLogRepo.find({
+      where: recordIds.map((recordId) => ({ recordId })),
+      order: { accessedAt: 'DESC' },
+    });
   }
 }

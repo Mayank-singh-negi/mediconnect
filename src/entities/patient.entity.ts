@@ -19,4 +19,11 @@ export class Patient {
 
   @Column({ nullable: true })
   emergencyContact: string;
+
+  @Column({ type: 'simple-json', nullable: true })
+  notificationPreferences: {
+    email: boolean;
+    sms: boolean;
+    push: boolean;
+  };
 }

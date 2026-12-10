@@ -17,6 +17,7 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { SecurityModule } from './security/security.module';
 import { SlotsModule } from './slots/slots.module';
 import { HealthModule } from './health/health.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { HealthModule } from './health/health.module';
     SecurityModule,
     SlotsModule,
     HealthModule,
+    AdminModule,
   ],
   providers: [
     {

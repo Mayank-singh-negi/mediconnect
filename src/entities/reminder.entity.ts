@@ -14,7 +14,7 @@ export class Reminder {
   @Column('uuid')
   sourceId: string;
 
-  @Column({ type: 'datetime' })
+  @Column()
   scheduledTime: Date;
 
   @Column({ type: 'varchar', default: 'pending' })

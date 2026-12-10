@@ -23,6 +23,7 @@ export class AppointmentsService {
       const slot = await queryRunner.manager.findOne(Slot, { where: { id: slotId }, lock: { mode: 'pessimistic_write' } });
       if (!slot) throw new NotFoundException('Slot not found');
       if (slot.status !== 'available') throw new ConflictException('Slot not available');
+      if (slot.doctorId !== doctorId) throw new ConflictException('Slot does not belong to this doctor');
 
       // mark slot as booked
       slot.status = 'booked';
@@ -60,12 +61,37 @@ export class AppointmentsService {
   }
 
   async cancel(id: string, userId?: string, role?: 'patient' | 'doctor' | 'admin') {
-    const appointment = await this.appointmentsRepo.findOne({ where: { id } });
-    if (!appointment) throw new NotFoundException('Appointment not found');
-    if (role && userId && appointment.patientId !== userId && appointment.doctorId !== userId) {
-      throw new NotFoundException('Appointment not found');
+    const queryRunner = this.dataSource.createQueryRunner();
+    await queryRunner.connect();
+    await queryRunner.startTransaction();
+    try {
+      const appointment = await queryRunner.manager.findOne(Appointment, {
+        where: { id },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!appointment) throw new NotFoundException('Appointment not found');
+      if (role && userId && appointment.patientId !== userId && appointment.doctorId !== userId) {
+        throw new NotFoundException('Appointment not found');
+      }
+      if (appointment.status === 'cancelled') {
+        await queryRunner.commitTransaction();
+        return appointment;
+      }
+
+      appointment.status = 'cancelled';
+      await queryRunner.manager.save(appointment);
+      const slot = await queryRunner.manager.findOne(Slot, { where: { id: appointment.slotId }, lock: { mode: 'pessimistic_write' } });
+      if (slot) {
+        slot.status = 'available';
+        await queryRunner.manager.save(slot);
+      }
+      await queryRunner.commitTransaction();
+      return appointment;
+    } catch (err) {
+      await queryRunner.rollbackTransaction();
+      throw err;
+    } finally {
+      await queryRunner.release();
     }
-    appointment.status = 'cancelled';
-    return this.appointmentsRepo.save(appointment);
   }
 }

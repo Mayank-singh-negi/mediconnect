@@ -17,6 +17,6 @@ export class Notification {
   @Column({ type: 'varchar', default: 'queued' })
   status: string;
 
-  @Column({ type: 'datetime', nullable: true })
+  @Column({ nullable: true })
   sentAt: Date;
 }

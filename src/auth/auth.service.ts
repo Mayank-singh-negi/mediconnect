@@ -7,11 +7,13 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, MoreThan, Repository } from 'typeorm';
 import { UsersService } from './users.service';
 import { Patient } from '../entities/patient.entity';
 import { PatientSignupOtp } from '../entities/patient-signup-otp.entity';
 import { User } from '../entities/user.entity';
+import { Doctor } from '../entities/doctor.entity';
+import { AdminLoginOtp } from '../entities/admin-login-otp.entity';
 import { PatientSignupOtpDto } from './dto/patient-signup-otp.dto';
 import * as bcrypt from 'bcryptjs';
 import * as jwt from 'jsonwebtoken';
@@ -24,6 +26,8 @@ export class AuthService {
     private readonly signupOtps: Repository<PatientSignupOtp>,
     @InjectRepository(User)
     private readonly users: Repository<User>,
+    @InjectRepository(AdminLoginOtp)
+    private readonly adminLoginOtps: Repository<AdminLoginOtp>,
     private readonly dataSource: DataSource,
   ) {}
 
@@ -35,6 +39,10 @@ export class AuthService {
   }
 
   async registerAdmin(email: string, password: string, bootstrapToken: string) {
+    const allowedEmail = process.env.ADMIN_LOGIN_EMAIL?.trim().toLowerCase();
+    if (!allowedEmail || email.trim().toLowerCase() !== allowedEmail) {
+      throw new ForbiddenException('Admin account email is not authorized');
+    }
     const configuredToken = process.env.ADMIN_BOOTSTRAP_TOKEN;
     if (!configuredToken || !this.secureCompare(bootstrapToken, configuredToken)) {
       throw new ForbiddenException('Invalid admin bootstrap token');
@@ -61,10 +69,124 @@ export class AuthService {
   async login(email: string, password: string) {
     const user = await this.usersService.findByEmail(email.trim().toLowerCase());
     if (!user) throw new UnauthorizedException('Invalid credentials');
+    if (user.role === 'admin') {
+      throw new UnauthorizedException('Use email OTP to sign in as an admin');
+    }
     const ok = await bcrypt.compare(password, user.passwordHash);
     if (!ok) throw new UnauthorizedException('Invalid credentials');
     const token = this.signToken(user.id, user.role);
     return { user: { id: user.id, email: user.email, role: user.role }, token };
+  }
+
+  async doctorLogin(email: string, password: string, uniqueDoctorId: string) {
+    const user = await this.usersService.findByEmail(email.trim().toLowerCase());
+    if (!user || user.role !== 'doctor') throw new UnauthorizedException('Invalid credentials');
+    const ok = await bcrypt.compare(password, user.passwordHash);
+    if (!ok) throw new UnauthorizedException('Invalid credentials');
+    const doctor = await this.dataSource.getRepository(Doctor).findOne({ where: { userId: user.id } });
+    if (!doctor || !doctor.active || doctor.uniqueDoctorId !== uniqueDoctorId.trim().toUpperCase()) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+    const token = this.signToken(user.id, user.role);
+    return { user: { id: user.id, email: user.email, role: user.role }, token };
+  }
+
+  async requestAdminLoginOtp(emailInput: string) {
+    const email = emailInput.trim().toLowerCase();
+    const allowedEmail = process.env.ADMIN_LOGIN_EMAIL?.trim().toLowerCase();
+    if (!allowedEmail) {
+      throw new ServiceUnavailableException('Admin email login is not configured.');
+    }
+    if (email !== allowedEmail) {
+      throw new UnauthorizedException('Admin access is not available for this email.');
+    }
+
+    const existing = await this.usersService.findByEmail(email);
+    if (existing && existing.role !== 'admin') {
+      throw new UnauthorizedException('Admin access is not available for this email.');
+    }
+
+    const now = new Date();
+    const pending = await this.adminLoginOtps.findOne({ where: { email } });
+    if (pending) {
+      const waitMs = 30_000 - (now.getTime() - pending.lastSentAt.getTime());
+      if (waitMs > 0) {
+        throw new ConflictException(`Please wait ${Math.ceil(waitMs / 1000)} seconds before requesting another code.`);
+      }
+    }
+
+    const otp = this.createOtp();
+    const otpHash = this.hashOtp(email, otp);
+    await this.adminLoginOtps.save(this.adminLoginOtps.create({
+      email,
+      otpHash,
+      expiresAt: new Date(now.getTime() + 5 * 60_000),
+      lastSentAt: now,
+      attempts: 0,
+    }));
+
+    try {
+      await this.sendVerificationEmail(email, otp, 'admin-login');
+    } catch (error) {
+      await this.adminLoginOtps.delete({ email, otpHash });
+      throw error;
+    }
+
+    return { message: 'A sign-in code was sent to the authorized admin email.', email };
+  }
+
+  async verifyAdminLoginOtp(emailInput: string, otp: string) {
+    const email = emailInput.trim().toLowerCase();
+    const allowedEmail = process.env.ADMIN_LOGIN_EMAIL?.trim().toLowerCase();
+    if (!allowedEmail || email !== allowedEmail) {
+      throw new UnauthorizedException('Admin access is not available for this email.');
+    }
+
+    const pending = await this.adminLoginOtps.findOne({ where: { email } });
+    if (!pending || pending.expiresAt.getTime() <= Date.now()) {
+      if (pending) await this.adminLoginOtps.delete({ email, otpHash: pending.otpHash });
+      throw new UnauthorizedException('This code is invalid or expired. Request a new one.');
+    }
+
+    if (!this.compareOtpHash(pending.otpHash, this.hashOtp(email, otp))) {
+      pending.attempts += 1;
+      if (pending.attempts >= 5) {
+        await this.adminLoginOtps.delete({ email, otpHash: pending.otpHash });
+        throw new UnauthorizedException('Too many incorrect codes. Request a new one.');
+      }
+      await this.adminLoginOtps.save(pending);
+      throw new UnauthorizedException('The verification code is incorrect.');
+    }
+
+    const user = await this.dataSource.transaction(async (manager) => {
+      const consumed = await manager.delete(AdminLoginOtp, {
+        email,
+        otpHash: pending.otpHash,
+        expiresAt: MoreThan(new Date()),
+      });
+      if (consumed.affected !== 1) {
+        throw new UnauthorizedException('This code has already been used. Request a new one.');
+      }
+
+      const currentUser = await manager.findOne(User, { where: { email } });
+      if (currentUser && currentUser.role !== 'admin') {
+        throw new UnauthorizedException('Admin access is not available for this email.');
+      }
+      if (currentUser) return currentUser;
+
+      const passwordHash = await bcrypt.hash(randomBytes(32).toString('hex'), 10);
+      return manager.save(User, manager.create(User, {
+        email,
+        phone: null,
+        passwordHash,
+        role: 'admin',
+      }));
+    });
+
+    return {
+      user: { id: user.id, email: user.email, role: user.role },
+      token: this.signToken(user.id, user.role),
+    };
   }
 
   async requestPatientSignupOtp(details: PatientSignupOtpDto) {
@@ -246,7 +368,55 @@ export class AuthService {
       phone: user.phone,
       dob: patient?.dob,
       gender: patient?.gender,
+      bloodGroup: patient?.bloodGroup,
+      emergencyContact: patient?.emergencyContact,
+      notificationPreferences: patient?.notificationPreferences ?? { email: true, sms: true, push: false },
     };
+  }
+
+  async updateAuthenticatedUserProfile(userId: string, body: {
+    fullName?: string;
+    dob?: string;
+    gender?: string;
+    bloodGroup?: string;
+    emergencyContact?: string;
+    phone?: string;
+    notificationPreferences?: { email?: boolean; sms?: boolean; push?: boolean };
+  }) {
+    const user = await this.usersService.findById(userId);
+    if (!user || user.role !== 'patient') {
+      throw new UnauthorizedException('Patient profile not found');
+    }
+
+    await this.dataSource.transaction(async (manager) => {
+      if (body.phone !== undefined) {
+        await manager.update(User, { id: userId }, { phone: body.phone.trim() || null });
+      }
+
+      const patientRepo = manager.getRepository(Patient);
+      let patient = await patientRepo.findOne({ where: { userId } });
+      if (!patient) {
+        patient = patientRepo.create({
+          userId,
+          fullName: body.fullName?.trim() || user.email.split('@')[0],
+        });
+      }
+      if (body.fullName !== undefined) patient.fullName = body.fullName.trim();
+      if (body.dob !== undefined) patient.dob = body.dob;
+      if (body.gender !== undefined) patient.gender = body.gender;
+      if (body.bloodGroup !== undefined) patient.bloodGroup = body.bloodGroup;
+      if (body.emergencyContact !== undefined) patient.emergencyContact = body.emergencyContact;
+      if (body.notificationPreferences) {
+        patient.notificationPreferences = {
+          email: body.notificationPreferences.email ?? patient.notificationPreferences?.email ?? true,
+          sms: body.notificationPreferences.sms ?? patient.notificationPreferences?.sms ?? true,
+          push: body.notificationPreferences.push ?? patient.notificationPreferences?.push ?? false,
+        };
+      }
+      await patientRepo.save(patient);
+    });
+
+    return this.getAuthenticatedUserProfile(userId);
   }
 
   private createOtp() {
@@ -263,7 +433,7 @@ export class AuthService {
     return expectedBuffer.length === actualBuffer.length && timingSafeEqual(expectedBuffer, actualBuffer);
   }
 
-  private async sendVerificationEmail(email: string, otp: string) {
+  private async sendVerificationEmail(email: string, otp: string, purpose: 'verification' | 'admin-login' = 'verification') {
     const apiKey = process.env.BREVO_API_KEY;
     const senderEmail = process.env.BREVO_SENDER_EMAIL;
     if (!apiKey || !senderEmail) {
@@ -282,9 +452,9 @@ export class AuthService {
         body: JSON.stringify({
           sender: { name: 'MediConnect', email: senderEmail },
           to: [{ email }],
-          subject: 'Your MediConnect verification code',
-          textContent: `Your MediConnect verification code is ${otp}. It expires in 5 minutes.`,
-          htmlContent: `<p>Your MediConnect verification code is <strong>${otp}</strong>.</p><p>It expires in 5 minutes. If you did not request this code, you can ignore this email.</p>`,
+          subject: purpose === 'admin-login' ? 'Your MediConnect admin sign-in code' : 'Your MediConnect verification code',
+          textContent: `Your MediConnect ${purpose === 'admin-login' ? 'admin sign-in' : 'verification'} code is ${otp}. It expires in 5 minutes. Do not share this code with anyone.`,
+          htmlContent: `<p>Your MediConnect ${purpose === 'admin-login' ? 'admin sign-in' : 'verification'} code is <strong>${otp}</strong>.</p><p>It expires in 5 minutes. Do not share this code with anyone. If you did not request it, you can ignore this email.</p>`,
         }),
       });
     } catch {
@@ -317,7 +487,7 @@ export class AuthService {
 
   private signToken(userId: string, role: string) {
     const secret = this.getJwtSecret();
-    return jwt.sign({ sub: userId, role }, secret, { expiresIn: '7d' });
+    return jwt.sign({ sub: userId, role }, secret, { expiresIn: role === 'admin' ? '1h' : '7d' });
   }
 
   private getJwtSecret() {

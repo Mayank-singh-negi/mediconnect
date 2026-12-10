@@ -2,10 +2,15 @@ import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { Prescription } from '../entities/prescription.entity';
 import { PrescriptionItem } from '../entities/prescription-item.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class PrescriptionsService {
-  constructor(private dataSource: DataSource) {}
+  constructor(
+    private dataSource: DataSource,
+    @InjectRepository(Prescription) private readonly prescriptions: Repository<Prescription>,
+  ) {}
 
   async createPrescription(payload: Partial<Prescription> & { items: Partial<PrescriptionItem>[] }) {
     const queryRunner = this.dataSource.createQueryRunner();
@@ -42,5 +47,21 @@ export class PrescriptionsService {
     } finally {
       await queryRunner.release();
     }
+  }
+
+  async listForPatient(patientId: string) {
+    const prescriptions = await this.prescriptions.find({
+      where: { patientId },
+      order: { createdAt: 'DESC' },
+    });
+    const ids = prescriptions.map((prescription) => prescription.id);
+    if (ids.length === 0) return [];
+    const items = await this.dataSource.getRepository(PrescriptionItem).find({
+      where: ids.map((id) => ({ prescriptionId: id })),
+    });
+    return prescriptions.map((prescription) => ({
+      ...prescription,
+      items: items.filter((item) => item.prescriptionId === prescription.id),
+    }));
   }
 }
