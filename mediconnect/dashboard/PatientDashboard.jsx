@@ -55,7 +55,7 @@ function NavItem({ icon: Icon, label, active }) {
         background: active ? c.primaryLight : "transparent",
         color: active ? c.primary : c.textMuted,
         fontWeight: active ? 600 : 500,
-        fontSize: 14,
+        fontSize: 16,
         marginBottom: 4,
       }}
     >
@@ -143,6 +143,7 @@ export default function PatientDashboard({ user }) {
     >
       {/* Sidebar */}
       <div
+        className="patient-dashboard-sidebar"
         style={{
           width: 232,
           padding: "28px 16px",
@@ -180,22 +181,22 @@ export default function PatientDashboard({ user }) {
             background: c.sageLight,
           }}
         >
-          <p style={{ margin: 0, fontSize: 12.5, color: c.text, lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: 14.5, color: c.text, lineHeight: 1.5 }}>
             Your health records and appointments stay organized here.
           </p>
         </div>
       </div>
 
       {/* Main content */}
-      <div style={{ flex: 1, padding: "32px 40px", maxWidth: 920 }}>
+      <div className="patient-dashboard-main" style={{ flex: 1, padding: "32px 40px", minWidth: 0 }}>
         {loadError && <p role="alert" style={{ color: c.amber, fontSize: 13 }}>{loadError}</p>}
         {/* Top bar */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 28 }}>
           <div>
-            <h1 style={{ fontFamily: fontDisplay, fontSize: 28, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
+            <h1 style={{ fontFamily: fontDisplay, fontSize: 32, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
               Namaste, {profileName}
             </h1>
-            <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 14 }}>{currentDate}</p>
+            <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 16 }}>{currentDate}</p>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div
@@ -206,7 +207,7 @@ export default function PatientDashboard({ user }) {
               }}
             >
               <Search size={15} color={c.textMuted} />
-              <span style={{ fontSize: 13, color: c.textMuted }}>Search doctors, records...</span>
+              <span style={{ fontSize: 15, color: c.textMuted }}>Search doctors, records...</span>
             </div>
             <div
               style={{
@@ -223,12 +224,12 @@ export default function PatientDashboard({ user }) {
 
         {/* Signature element: Today ribbon */}
         <Card style={{ marginBottom: 20, padding: "20px 24px" }}>
-          <p style={{ margin: "0 0 18px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+          <p style={{ margin: "0 0 18px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
             Today's timeline
           </p>
           <div style={{ display: "flex", alignItems: "flex-start", position: "relative" }}>
             <div style={{ position: "absolute", top: 6, left: 6, right: 6, height: 1.5, background: c.border }} />
-            {todayEvents.length === 0 && <p style={{ margin: 0, color: c.textMuted, fontSize: 13 }}>No reminders scheduled for today.</p>}
+            {todayEvents.length === 0 && <p style={{ margin: 0, color: c.textMuted, fontSize: 15 }}>No reminders scheduled for today.</p>}
             {todayEvents.map((ev, i) => (
               <div key={i} style={{ flex: 1, position: "relative", paddingRight: 8 }}>
                 <div
@@ -240,8 +241,8 @@ export default function PatientDashboard({ user }) {
                     marginBottom: 12, position: "relative", zIndex: 1,
                   }}
                 />
-                <p style={{ margin: 0, fontSize: 11.5, fontFamily: fontMono, color: c.textMuted }}>{ev.time}</p>
-                <p style={{ margin: "3px 0 0", fontSize: 13, fontWeight: 500, lineHeight: 1.3 }}>{ev.label}</p>
+                <p style={{ margin: 0, fontSize: 13, fontFamily: fontMono, color: c.textMuted }}>{ev.time}</p>
+                <p style={{ margin: "3px 0 0", fontSize: 15, fontWeight: 500, lineHeight: 1.3 }}>{ev.label}</p>
               </div>
             ))}
           </div>
@@ -250,7 +251,7 @@ export default function PatientDashboard({ user }) {
         <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 20, marginBottom: 20 }}>
           {/* Upcoming appointment */}
           <Card>
-            <p style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+            <p style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
               Upcoming appointment
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -258,16 +259,16 @@ export default function PatientDashboard({ user }) {
                 <Stethoscope size={20} color={c.primary} />
               </div>
               <div style={{ flex: 1 }}>
-                <p style={{ margin: 0, fontSize: 15.5, fontWeight: 600 }}>
+                <p style={{ margin: 0, fontSize: 17.5, fontWeight: 600 }}>
                   {upcomingAppointment ? 'Your booked appointment' : 'No upcoming appointments'}
                 </p>
-                <p style={{ margin: "2px 0 0", fontSize: 13, color: c.textMuted }}>
+                <p style={{ margin: "2px 0 0", fontSize: 15, color: c.textMuted }}>
                   {upcomingAppointment?.reason || 'Book an appointment when you are ready.'}
                 </p>
               </div>
               <div style={{ textAlign: "right" }}>
-                <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: c.primary }}>{upcomingAppointment ? 'Booked' : ''}</p>
-                <p style={{ margin: "2px 0 0", fontSize: 12, color: c.textMuted }}>
+                <p style={{ margin: 0, fontSize: 15, fontWeight: 600, color: c.primary }}>{upcomingAppointment ? 'Booked' : ''}</p>
+                <p style={{ margin: "2px 0 0", fontSize: 14, color: c.textMuted }}>
                   {upcomingAppointment?.status || ''}
                 </p>
               </div>
@@ -277,7 +278,7 @@ export default function PatientDashboard({ user }) {
               style={{
                 marginTop: 16, width: "100%", padding: "10px 0",
                 background: c.primary, color: "#fff", border: "none",
-                borderRadius: 10, fontSize: 13.5, fontWeight: 600, cursor: "pointer",
+                borderRadius: 10, fontSize: 15.5, fontWeight: 600, cursor: "pointer",
               }}
             >
               View details
@@ -291,7 +292,7 @@ export default function PatientDashboard({ user }) {
               style={{
                 display: "flex", alignItems: "center", gap: 10,
                 padding: "12px 14px", borderRadius: 10, border: `1px solid ${c.border}`,
-                background: c.page, cursor: "pointer", fontSize: 13.5, fontWeight: 500, color: c.text,
+                background: c.page, cursor: "pointer", fontSize: 15.5, fontWeight: 500, color: c.text,
               }}
             >
               <Plus size={16} color={c.primary} /> Book appointment
@@ -301,7 +302,7 @@ export default function PatientDashboard({ user }) {
               style={{
                 display: "flex", alignItems: "center", gap: 10,
                 padding: "12px 14px", borderRadius: 10, border: `1px solid ${c.border}`,
-                background: c.page, cursor: "pointer", fontSize: 13.5, fontWeight: 500, color: c.text,
+                background: c.page, cursor: "pointer", fontSize: 15.5, fontWeight: 500, color: c.text,
               }}
             >
               <Upload size={16} color={c.sage} /> Upload report
@@ -312,7 +313,7 @@ export default function PatientDashboard({ user }) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
           {/* Medicine reminders */}
           <Card>
-            <p style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+            <p style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
               Today's medicines
             </p>
             {reminderData.map((r, i) => (
@@ -334,20 +335,20 @@ export default function PatientDashboard({ user }) {
                   {r.done && <Check size={13} color="#fff" strokeWidth={3} />}
                 </div>
                 <div style={{ flex: 1 }}>
-                  <p style={{ margin: 0, fontSize: 13.5, fontWeight: 500, textDecoration: r.done ? "line-through" : "none", color: r.done ? c.textMuted : c.text }}>
+                  <p style={{ margin: 0, fontSize: 15.5, fontWeight: 500, textDecoration: r.done ? "line-through" : "none", color: r.done ? c.textMuted : c.text }}>
                     {r.name}
                   </p>
-                  <p style={{ margin: "1px 0 0", fontSize: 12, color: c.textMuted, fontFamily: fontMono }}>{r.detail}</p>
+                  <p style={{ margin: "1px 0 0", fontSize: 14, color: c.textMuted, fontFamily: fontMono }}>{r.detail}</p>
                 </div>
               </div>
             ))}
-            {reminderData.length === 0 && <p style={{ margin: 0, color: c.textMuted, fontSize: 13 }}>No medicine reminders are available.</p>}
+            {reminderData.length === 0 && <p style={{ margin: 0, color: c.textMuted, fontSize: 15 }}>No medicine reminders are available.</p>}
           </Card>
 
           {/* Recent health records */}
           <Card>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-              <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+              <p style={{ margin: 0, fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
                 Recent records
               </p>
               <ChevronRight size={15} color={c.textMuted} />
@@ -364,14 +365,14 @@ export default function PatientDashboard({ user }) {
                   <FolderHeart size={15} color={c.amber} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ margin: 0, fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  <p style={{ margin: 0, fontSize: 15, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                     {rec.title}
                   </p>
-                  <p style={{ margin: "1px 0 0", fontSize: 11.5, color: c.textMuted }}>{rec.tag} · {rec.date}</p>
+                  <p style={{ margin: "1px 0 0", fontSize: 13, color: c.textMuted }}>{rec.tag} · {rec.date}</p>
                 </div>
               </div>
             ))}
-            {recordData.length === 0 && <p style={{ margin: 0, color: c.textMuted, fontSize: 13 }}>No health records are available.</p>}
+            {recordData.length === 0 && <p style={{ margin: 0, color: c.textMuted, fontSize: 15 }}>No health records are available.</p>}
           </Card>
         </div>
       </div>

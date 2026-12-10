@@ -70,7 +70,7 @@ function NavItem({ icon: Icon, label, active }) {
         padding: "10px 14px", borderRadius: 10, cursor: "pointer",
         background: active ? c.primaryLight : "transparent",
         color: active ? c.primary : c.textMuted,
-        fontWeight: active ? 600 : 500, fontSize: 14, marginBottom: 4,
+        fontWeight: active ? 600 : 500, fontSize: 16, marginBottom: 4,
       }}
     >
       <Icon size={18} strokeWidth={1.8} />
@@ -163,12 +163,12 @@ export default function Profile({ user, onLogout }) {
   return (
     <div style={{ display: "flex", minHeight: 780, background: c.page, fontFamily: fontBody, color: c.text }}>
       {/* Sidebar */}
-      <div style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
+      <div className="patient-dashboard-sidebar" style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 10px", marginBottom: 32 }}>
           <div style={{ width: 32, height: 32, borderRadius: 9, background: c.primary, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Stethoscope size={17} color="#fff" strokeWidth={2} />
           </div>
-          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 19, letterSpacing: -0.3 }}>MediConnect</span>
+          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 21, letterSpacing: -0.3 }}>MediConnect</span>
         </div>
         <div style={{ flex: 1 }}>
           {navItems.map((item) => <NavItem key={item.label} {...item} />)}
@@ -189,17 +189,17 @@ export default function Profile({ user, onLogout }) {
           }}
         >
           <LogOut size={17} strokeWidth={1.8} />
-          <span style={{ fontSize: 13.5, fontWeight: 500 }}>Log out</span>
+          <span style={{ fontSize: 15.5, fontWeight: 500 }}>Log out</span>
         </div>
       </div>
 
       {/* Main content */}
-      <div style={{ flex: 1, padding: "32px 40px", maxWidth: 920 }}>
+      <div className="patient-dashboard-main" style={{ flex: 1, padding: "32px 40px", minWidth: 0 }}>
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ fontFamily: fontDisplay, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
+          <h1 style={{ fontFamily: fontDisplay, fontSize: 28, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
             Profile
           </h1>
-          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 13.5 }}>
+          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 15.5 }}>
             Your personal details, notification preferences, and privacy.
           </p>
         </div>
@@ -211,14 +211,14 @@ export default function Profile({ user, onLogout }) {
               style={{
                 width: 64, height: 64, borderRadius: "50%", background: c.primary, color: "#fff",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontFamily: fontDisplay, fontWeight: 600, fontSize: 24, flexShrink: 0,
+                fontFamily: fontDisplay, fontWeight: 600, fontSize: 26, flexShrink: 0,
               }}
             >
               {profileInitial}
             </div>
             <div style={{ flex: 1 }}>
-              <p style={{ margin: 0, fontSize: 18, fontWeight: 600, fontFamily: fontDisplay }}>{fullName}</p>
-              <p style={{ margin: "2px 0 0", fontSize: 13, color: c.textMuted }}>{profile?.email || user?.email || ""}</p>
+              <p style={{ margin: 0, fontSize: 20, fontWeight: 600, fontFamily: fontDisplay }}>{fullName}</p>
+              <p style={{ margin: "2px 0 0", fontSize: 15, color: c.textMuted }}>{profile?.email || user?.email || ""}</p>
             </div>
             <button
               onClick={() => {
@@ -228,7 +228,7 @@ export default function Profile({ user, onLogout }) {
               style={{
                 display: "flex", alignItems: "center", gap: 6, padding: "8px 14px",
                 borderRadius: 9, border: `1px solid ${c.border}`, background: c.surface,
-                fontSize: 12.5, fontWeight: 500, cursor: "pointer", color: c.text,
+                fontSize: 14.5, fontWeight: 500, cursor: "pointer", color: c.text,
               }}
             >
               <Edit2 size={13} /> {editing ? "Editing" : "Edit"}
@@ -237,7 +237,7 @@ export default function Profile({ user, onLogout }) {
         </Card>
 
         {/* Personal info */}
-        <p style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+        <p style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
           Personal information
         </p>
         <Card style={{ marginBottom: 20 }}>
@@ -254,15 +254,15 @@ export default function Profile({ user, onLogout }) {
                     <Icon size={15} color={c.sage} />
                   </div>
                   <div>
-                    <p style={{ margin: 0, fontSize: 11.5, color: c.textMuted }}>{item.label}</p>
+                    <p style={{ margin: 0, fontSize: 13.5, color: c.textMuted }}>{item.label}</p>
                     {editing ? (
                       <input
                         value={draft[field] || ""}
                         onChange={(event) => setDraft((prev) => ({ ...prev, [field]: event.target.value }))}
-                        style={{ marginTop: 2, padding: "5px 8px", border: `1px solid ${c.border}`, borderRadius: 8, fontSize: 12.5, width: 180 }}
+                        style={{ marginTop: 2, padding: "5px 8px", border: `1px solid ${c.border}`, borderRadius: 8, fontSize: 14.5, width: 180 }}
                       />
                     ) : (
-                      <p style={{ margin: "1px 0 0", fontSize: 13.5, fontWeight: 500, fontFamily: fontMono }}>{item.value}</p>
+                      <p style={{ margin: "1px 0 0", fontSize: 15.5, fontWeight: 500, fontFamily: fontMono }}>{item.value}</p>
                     )}
                   </div>
                 </div>
@@ -275,11 +275,11 @@ export default function Profile({ user, onLogout }) {
               <button onClick={saveProfile} disabled={saving} style={{ padding: "8px 14px", borderRadius: 9, border: "none", background: c.primary, color: "#fff", cursor: "pointer" }}>{saving ? "Saving..." : "Save"}</button>
             </div>
           )}
-          {status && <p style={{ margin: "12px 0 0", color: c.amber, fontSize: 12.5 }}>{status}</p>}
+          {status && <p style={{ margin: "12px 0 0", color: c.amber, fontSize: 14.5 }}>{status}</p>}
         </Card>
 
         {/* Notification preferences */}
-        <p style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+        <p style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
           Notification preferences
         </p>
         <Card style={{ marginBottom: 20 }}>
@@ -309,8 +309,8 @@ export default function Profile({ user, onLogout }) {
                   <Icon size={15} color={c.primary} />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <p style={{ margin: 0, fontSize: 13.5, fontWeight: 500 }}>{n.label}</p>
-                  <p style={{ margin: "1px 0 0", fontSize: 11.5, color: c.textMuted }}>{n.desc}</p>
+                  <p style={{ margin: 0, fontSize: 15.5, fontWeight: 500 }}>{n.label}</p>
+                  <p style={{ margin: "1px 0 0", fontSize: 13.5, color: c.textMuted }}>{n.desc}</p>
                 </div>
                 <Toggle on={on} onChange={savePreference} />
               </div>
@@ -321,14 +321,14 @@ export default function Profile({ user, onLogout }) {
         {/* Access log (privacy/consent) */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "0 0 12px" }}>
           <ShieldCheck size={14} color={c.textMuted} />
-          <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+          <p style={{ margin: 0, fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
             Who viewed your records
           </p>
         </div>
         <Card>
-          {accessLogError && <p role="alert" style={{ margin: 0, padding: "10px 0", fontSize: 12.5, color: c.amber }}>{accessLogError}</p>}
+          {accessLogError && <p role="alert" style={{ margin: 0, padding: "10px 0", fontSize: 14.5, color: c.amber }}>{accessLogError}</p>}
           {!accessLogError && accessLog.length === 0 && (
-            <p style={{ margin: 0, padding: "10px 0", fontSize: 12.5, color: c.textMuted }}>No record access has been logged.</p>
+            <p style={{ margin: 0, padding: "10px 0", fontSize: 14.5, color: c.textMuted }}>No record access has been logged.</p>
           )}
           {accessLog.map((log, i) => (
             <div
@@ -342,10 +342,10 @@ export default function Profile({ user, onLogout }) {
                 <Eye size={14} color={c.amber} />
               </div>
               <div style={{ flex: 1 }}>
-                <p style={{ margin: 0, fontSize: 13, fontWeight: 500 }}>Doctor access</p>
-                <p style={{ margin: "1px 0 0", fontSize: 11.5, color: c.textMuted }}>{log.accessReason || "Viewed health record"}</p>
+                <p style={{ margin: 0, fontSize: 15, fontWeight: 500 }}>Doctor access</p>
+                <p style={{ margin: "1px 0 0", fontSize: 13.5, color: c.textMuted }}>{log.accessReason || "Viewed health record"}</p>
               </div>
-              <span style={{ fontSize: 11.5, color: c.textMuted, fontFamily: fontMono }}>
+              <span style={{ fontSize: 13.5, color: c.textMuted, fontFamily: fontMono }}>
                 {log.accessedAt ? new Date(log.accessedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : ""}
               </span>
             </div>

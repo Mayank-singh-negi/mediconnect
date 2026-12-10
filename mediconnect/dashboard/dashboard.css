@@ -8,6 +8,21 @@
   font-family: Inter, system-ui, sans-serif;
 }
 
+#patient-dashboard-root .patient-dashboard-main {
+  min-width: 0;
+}
+
+@media (min-width: 761px) {
+  #patient-dashboard-root .patient-dashboard-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex-shrink: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
 #patient-dashboard-root button {
   font: inherit;
 }
@@ -29,7 +44,7 @@
     border-bottom: 1px solid #e4e9e5;
   }
 
-  #patient-dashboard-root > .patient-dashboard-app > div[style*="display: flex"] > div[style*="max-width: 920px"] {
+  #patient-dashboard-root .patient-dashboard-main {
     max-width: none !important;
     padding: 20px 16px !important;
   }

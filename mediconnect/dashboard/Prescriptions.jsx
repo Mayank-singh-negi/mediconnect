@@ -52,7 +52,7 @@ function NavItem({ icon: Icon, label, active }) {
         padding: "10px 14px", borderRadius: 10, cursor: "pointer",
         background: active ? c.primaryLight : "transparent",
         color: active ? c.primary : c.textMuted,
-        fontWeight: active ? 600 : 500, fontSize: 14, marginBottom: 4,
+        fontWeight: active ? 600 : 500, fontSize: 16, marginBottom: 4,
       }}
     >
       <Icon size={18} strokeWidth={1.8} />
@@ -83,12 +83,12 @@ function PrescriptionCard({ p, defaultOpen }) {
             <Stethoscope size={17} color={c.primary} />
           </div>
           <div>
-            <p style={{ margin: 0, fontSize: 14.5, fontWeight: 600 }}>{p.doctor}</p>
-            <p style={{ margin: "2px 0 0", fontSize: 12.5, color: c.textMuted }}>{p.spec} · {p.date}</p>
+            <p style={{ margin: 0, fontSize: 16.5, fontWeight: 600 }}>{p.doctor}</p>
+            <p style={{ margin: "2px 0 0", fontSize: 14.5, color: c.textMuted }}>{p.spec} · {p.date}</p>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span style={{ fontSize: 12, color: c.textMuted, fontFamily: fontMono }}>{p.medicines.length} medicines</span>
+          <span style={{ fontSize: 14, color: c.textMuted, fontFamily: fontMono }}>{p.medicines.length} medicines</span>
           {open ? <ChevronUp size={16} color={c.textMuted} /> : <ChevronDown size={16} color={c.textMuted} />}
         </div>
       </div>
@@ -109,8 +109,8 @@ function PrescriptionCard({ p, defaultOpen }) {
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                  <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>{m.name}</p>
-                  <span style={{ fontSize: 12, color: c.textMuted, fontFamily: fontMono }}>{m.dosage}</span>
+                  <p style={{ margin: 0, fontSize: 15.5, fontWeight: 600 }}>{m.name}</p>
+                  <span style={{ fontSize: 14, color: c.textMuted, fontFamily: fontMono }}>{m.dosage}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 5, flexWrap: "wrap" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -118,15 +118,15 @@ function PrescriptionCard({ p, defaultOpen }) {
                       const TIcon = timingIcon[t];
                       return <TIcon key={t} size={13} color={c.amber} />;
                     })}
-                    <span style={{ fontSize: 11.5, color: c.textMuted, marginLeft: 2 }}>{m.timing.join(", ")}</span>
+                    <span style={{ fontSize: 13.5, color: c.textMuted, marginLeft: 2 }}>{m.timing.join(", ")}</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                     <Utensils size={12} color={c.textMuted} />
-                    <span style={{ fontSize: 11.5, color: c.textMuted }}>{m.food}</span>
+                    <span style={{ fontSize: 13.5, color: c.textMuted }}>{m.food}</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                     <Clock size={12} color={c.textMuted} />
-                    <span style={{ fontSize: 11.5, color: c.textMuted }}>{m.duration}</span>
+                    <span style={{ fontSize: 13.5, color: c.textMuted }}>{m.duration}</span>
                   </div>
                 </div>
               </div>
@@ -134,14 +134,14 @@ function PrescriptionCard({ p, defaultOpen }) {
           ))}
 
           <div style={{ marginTop: 14, padding: "12px 14px", borderRadius: 12, background: c.amberLight }}>
-            <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: c.amber, marginBottom: 3 }}>Doctor's notes</p>
-            <p style={{ margin: 0, fontSize: 12.5, color: c.text, lineHeight: 1.5 }}>{p.notes}</p>
+            <p style={{ margin: 0, fontSize: 14, fontWeight: 600, color: c.amber, marginBottom: 3 }}>Doctor's notes</p>
+            <p style={{ margin: 0, fontSize: 14.5, color: c.text, lineHeight: 1.5 }}>{p.notes}</p>
           </div>
 
           {p.followUp && (
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12 }}>
               <CalendarClock size={14} color={c.primary} />
-              <span style={{ fontSize: 12.5, color: c.text }}>
+              <span style={{ fontSize: 14.5, color: c.text }}>
                 Follow-up on <strong style={{ fontFamily: fontMono, fontWeight: 600 }}>{p.followUp}</strong>
               </span>
             </div>
@@ -193,38 +193,38 @@ export default function Prescriptions() {
   return (
     <div style={{ display: "flex", minHeight: 780, background: c.page, fontFamily: fontBody, color: c.text }}>
       {/* Sidebar */}
-      <div style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
+      <div className="patient-dashboard-sidebar" style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 10px", marginBottom: 32 }}>
           <div style={{ width: 32, height: 32, borderRadius: 9, background: c.primary, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Stethoscope size={17} color="#fff" strokeWidth={2} />
           </div>
-          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 19, letterSpacing: -0.3 }}>MediConnect</span>
+          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 21, letterSpacing: -0.3 }}>MediConnect</span>
         </div>
         <div style={{ flex: 1 }}>
           {navItems.map((item) => <NavItem key={item.label} {...item} />)}
         </div>
         <div style={{ marginTop: 20, padding: 14, borderRadius: 12, background: c.sageLight }}>
-          <p style={{ margin: 0, fontSize: 12.5, color: c.text, lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: 14.5, color: c.text, lineHeight: 1.5 }}>
             Next follow-up: <strong>17 Aug 2026</strong>
           </p>
         </div>
       </div>
 
       {/* Main content */}
-      <div style={{ flex: 1, padding: "32px 40px", maxWidth: 920 }}>
+      <div className="patient-dashboard-main" style={{ flex: 1, padding: "32px 40px", minWidth: 0 }}>
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ fontFamily: fontDisplay, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
+          <h1 style={{ fontFamily: fontDisplay, fontSize: 28, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
             Prescriptions
           </h1>
-          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 13.5 }}>
+          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 15.5 }}>
             Structured records from every doctor you've visited on MediConnect.
           </p>
         </div>
 
         {loadError && <Card style={{ marginBottom: 16 }}><p role="alert" style={{ margin: 0, color: c.amber }}>{loadError}</p></Card>}
-        {loading && <p style={{ color: c.textMuted, fontSize: 13 }}>Loading prescriptions…</p>}
+        {loading && <p style={{ color: c.textMuted, fontSize: 15 }}>Loading prescriptions…</p>}
         {!loading && !loadError && data.length === 0 && (
-          <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 13.5 }}>No prescriptions are available for your account.</p></Card>
+          <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 15.5 }}>No prescriptions are available for your account.</p></Card>
         )}
         {data.map((p, i) => (
           <PrescriptionCard key={i} p={p} defaultOpen={i === 0} />

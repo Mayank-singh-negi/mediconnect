@@ -40,6 +40,32 @@ describe('AuthService', () => {
     expect(usersService.createUser).not.toHaveBeenCalled();
   });
 
+  it('does not allow direct patient registration without OTP verification', async () => {
+    const usersService = {
+      findByEmail: jest.fn(),
+      createUser: jest.fn(),
+    };
+    const service = new AuthService(usersService as any, {} as any, {} as any, {} as any, {} as any);
+
+    await expect(service.register('patient@example.com', 'long-password-123', 'patient'))
+      .rejects.toThrow('Direct account registration is disabled');
+    expect(usersService.createUser).not.toHaveBeenCalled();
+  });
+
+  it('does not issue a login OTP for an email without a patient account', async () => {
+    const usersService = { findByEmail: jest.fn().mockResolvedValue(null) };
+    const signupOtps = {
+      create: jest.fn(),
+      save: jest.fn(),
+    };
+    const service = new AuthService(usersService as any, signupOtps as any, {} as any, {} as any, {} as any);
+
+    await service.requestPatientLoginOtp('unknown@example.com');
+
+    expect(usersService.findByEmail).toHaveBeenCalledWith('unknown@example.com');
+    expect(signupOtps.save).not.toHaveBeenCalled();
+  });
+
   it('allows the first admin only with the configured bootstrap token', async () => {
     process.env.JWT_SECRET = 'a'.repeat(32);
     process.env.ADMIN_BOOTSTRAP_TOKEN = 'b'.repeat(32);
@@ -94,6 +120,20 @@ describe('AuthService', () => {
 
     await expect(service.login('mediconnect.healthapp@gmail.com', 'password'))
       .rejects.toThrow('Use email OTP to sign in as an admin');
+  });
+
+  it('does not allow patient password login', async () => {
+    const usersService = {
+      findByEmail: jest.fn().mockResolvedValue({
+        id: 'patient-1',
+        email: 'patient@example.com',
+        role: 'patient',
+      }),
+    };
+    const service = new AuthService(usersService as any, {} as any, {} as any, {} as any, {} as any);
+
+    await expect(service.login('patient@example.com', 'password'))
+      .rejects.toThrow('Use email OTP to sign in as a patient');
   });
 
   it('rejects doctor login when the doctor account is inactive', async () => {

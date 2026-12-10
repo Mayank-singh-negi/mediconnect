@@ -35,7 +35,9 @@ export class AuthService {
     if (role === 'admin') {
       throw new ForbiddenException('Admin accounts must use the bootstrap flow');
     }
-    return this.createAuthenticatedUser(email, password, role);
+    throw new ForbiddenException(
+      'Direct account registration is disabled. Patients must use OTP signup; doctor accounts are provisioned by an admin.',
+    );
   }
 
   async registerAdmin(email: string, password: string, bootstrapToken: string) {
@@ -71,6 +73,9 @@ export class AuthService {
     if (!user) throw new UnauthorizedException('Invalid credentials');
     if (user.role === 'admin') {
       throw new UnauthorizedException('Use email OTP to sign in as an admin');
+    }
+    if (user.role === 'patient') {
+      throw new UnauthorizedException('Use email OTP to sign in as a patient');
     }
     const ok = await bcrypt.compare(password, user.passwordHash);
     if (!ok) throw new UnauthorizedException('Invalid credentials');
@@ -132,7 +137,11 @@ export class AuthService {
       throw error;
     }
 
-    return { message: 'A sign-in code was sent to the authorized admin email.', email };
+    return {
+      message: 'A sign-in code was sent to the authorized admin email.',
+      email,
+      ...(process.env.NODE_ENV !== 'production' ? { developmentOtp: otp } : {}),
+    };
   }
 
   async verifyAdminLoginOtp(emailInput: string, otp: string) {

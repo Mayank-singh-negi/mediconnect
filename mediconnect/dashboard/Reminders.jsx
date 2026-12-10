@@ -50,7 +50,7 @@ function NavItem({ icon: Icon, label, active }) {
         padding: "10px 14px", borderRadius: 10, cursor: "pointer",
         background: active ? c.primaryLight : "transparent",
         color: active ? c.primary : c.textMuted,
-        fontWeight: active ? 600 : 500, fontSize: 14, marginBottom: 4,
+        fontWeight: active ? 600 : 500, fontSize: 16, marginBottom: 4,
       }}
     >
       <Icon size={18} strokeWidth={1.8} />
@@ -145,45 +145,45 @@ export default function Reminders() {
   return (
     <div style={{ display: "flex", minHeight: 780, background: c.page, fontFamily: fontBody, color: c.text }}>
       {/* Sidebar */}
-      <div style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
+      <div className="patient-dashboard-sidebar" style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 10px", marginBottom: 32 }}>
           <div style={{ width: 32, height: 32, borderRadius: 9, background: c.primary, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Stethoscope size={17} color="#fff" strokeWidth={2} />
           </div>
-          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 19, letterSpacing: -0.3 }}>MediConnect</span>
+          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 21, letterSpacing: -0.3 }}>MediConnect</span>
         </div>
         <div style={{ flex: 1 }}>
           {navItems.map((item) => <NavItem key={item.label} {...item} />)}
         </div>
         <div style={{ marginTop: 20, padding: 14, borderRadius: 12, background: c.sageLight }}>
-          <p style={{ margin: 0, fontSize: 12.5, color: c.text, lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: 14.5, color: c.text, lineHeight: 1.5 }}>
             <strong>{doneItems}/{totalItems}</strong> doses taken today.
           </p>
         </div>
       </div>
 
       {/* Main content */}
-      <div style={{ flex: 1, padding: "32px 40px", maxWidth: 920 }}>
+      <div className="patient-dashboard-main" style={{ flex: 1, padding: "32px 40px", minWidth: 0 }}>
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ fontFamily: fontDisplay, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
+          <h1 style={{ fontFamily: fontDisplay, fontSize: 28, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
             Reminders
           </h1>
-          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 13.5 }}>
+          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 15.5 }}>
             Today's medicines and your upcoming follow-ups.
           </p>
         </div>
 
-        {loadError && <p role="alert" style={{ color: c.amber, fontSize: 13 }}>{loadError}</p>}
-        {actionError && <p role="alert" style={{ color: c.amber, fontSize: 13 }}>{actionError}</p>}
+        {loadError && <p role="alert" style={{ color: c.amber, fontSize: 15 }}>{loadError}</p>}
+        {actionError && <p role="alert" style={{ color: c.amber, fontSize: 15 }}>{actionError}</p>}
 
         {/* Progress bar */}
         <Card style={{ marginBottom: 22, padding: "16px 20px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <BellRing size={16} color={c.primary} />
-              <span style={{ fontSize: 13.5, fontWeight: 600 }}>Today's progress</span>
+              <span style={{ fontSize: 15.5, fontWeight: 600 }}>Today's progress</span>
             </div>
-            <span style={{ fontSize: 12.5, fontFamily: fontMono, color: c.textMuted }}>{doneItems} of {totalItems}</span>
+            <span style={{ fontSize: 14.5, fontFamily: fontMono, color: c.textMuted }}>{doneItems} of {totalItems}</span>
           </div>
           <div style={{ height: 6, borderRadius: 999, background: c.border, overflow: "hidden" }}>
             <div style={{ height: "100%", width: `${totalItems ? (doneItems / totalItems) * 100 : 0}%`, background: c.sage, borderRadius: 999 }} />
@@ -191,12 +191,12 @@ export default function Reminders() {
         </Card>
 
         {/* Medicine reminders by time block */}
-        <p style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+        <p style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
           Medicines
         </p>
-        {loading && <p style={{ color: c.textMuted, fontSize: 13 }}>Loading reminders…</p>}
+        {loading && <p style={{ color: c.textMuted, fontSize: 15 }}>Loading reminders…</p>}
         {!loading && !loadError && totalItems === 0 && (
-          <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 13.5 }}>No medicine reminders are available.</p></Card>
+          <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 15.5 }}>No medicine reminders are available.</p></Card>
         )}
         {blocks.map((block, bi) => {
           const BIcon = block.icon;
@@ -206,8 +206,8 @@ export default function Reminders() {
                 <div style={{ width: 32, height: 32, borderRadius: 9, background: c.amberLight, display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <BIcon size={15} color={c.amber} />
                 </div>
-                <span style={{ fontSize: 13.5, fontWeight: 600 }}>{block.label}</span>
-                <span style={{ fontSize: 12, color: c.textMuted, fontFamily: fontMono, marginLeft: "auto" }}>{block.items.length}</span>
+                <span style={{ fontSize: 15.5, fontWeight: 600 }}>{block.label}</span>
+                <span style={{ fontSize: 14, color: c.textMuted, fontFamily: fontMono, marginLeft: "auto" }}>{block.items.length}</span>
               </div>
               {block.items.map((item, ii) => {
                 const key = `${bi}-${ii}`;
@@ -233,13 +233,13 @@ export default function Reminders() {
                     </div>
                     <div style={{ flex: 1 }}>
                       <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                        <span style={{ fontSize: 13.5, fontWeight: 500, textDecoration: isChecked ? "line-through" : "none", color: isChecked ? c.textMuted : c.text }}>
+                        <span style={{ fontSize: 15.5, fontWeight: 500, textDecoration: isChecked ? "line-through" : "none", color: isChecked ? c.textMuted : c.text }}>
                           {item.name}
                         </span>
-                        <span style={{ fontSize: 11.5, color: c.textMuted, fontFamily: fontMono }}>{item.dosage}</span>
-                        <span style={{ fontSize: 11.5, color: c.textMuted, fontFamily: fontMono }}>{item.time}</span>
+                        <span style={{ fontSize: 13.5, color: c.textMuted, fontFamily: fontMono }}>{item.dosage}</span>
+                        <span style={{ fontSize: 13.5, color: c.textMuted, fontFamily: fontMono }}>{item.time}</span>
                       </div>
-                      <span style={{ fontSize: 11.5, color: c.textMuted }}>{item.food}</span>
+                      <span style={{ fontSize: 13.5, color: c.textMuted }}>{item.food}</span>
                     </div>
                   </div>
                 );
@@ -249,11 +249,11 @@ export default function Reminders() {
         })}
 
         {/* Follow-up reminders */}
-        <p style={{ margin: "22px 0 12px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
+        <p style={{ margin: "22px 0 12px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase", letterSpacing: 0.6 }}>
           Follow-ups
         </p>
         {!loading && !loadError && followUps.length === 0 && (
-          <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 13.5 }}>No follow-up reminders are available.</p></Card>
+          <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 15.5 }}>No follow-up reminders are available.</p></Card>
         )}
         {followUps.map((f, i) => (
           <Card key={i} style={{ marginBottom: 10, opacity: f.past ? 0.55 : 1 }}>
@@ -262,11 +262,11 @@ export default function Reminders() {
                 <CalendarClock size={17} color={c.primary} />
               </div>
               <div style={{ flex: 1 }}>
-                <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>{f.doctor}</p>
-                <p style={{ margin: "1px 0 0", fontSize: 12, color: c.textMuted }}>{f.spec} · {f.date}</p>
+                <p style={{ margin: 0, fontSize: 15.5, fontWeight: 600 }}>{f.doctor}</p>
+                <p style={{ margin: "1px 0 0", fontSize: 14, color: c.textMuted }}>{f.spec} · {f.date}</p>
               </div>
               {!f.past && (
-                <span style={{ fontSize: 11.5, fontWeight: 600, color: c.primary, background: c.primaryLight, padding: "4px 10px", borderRadius: 999 }}>
+                <span style={{ fontSize: 13.5, fontWeight: 600, color: c.primary, background: c.primaryLight, padding: "4px 10px", borderRadius: 999 }}>
                   In {f.daysLeft} days
                 </span>
               )}

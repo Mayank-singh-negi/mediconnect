@@ -84,7 +84,9 @@ function AdminApp() {
       });
       setEmail(result.email || email.trim());
       setStage('otp');
-      setStatus('A sign-in code was sent to the authorized admin email.');
+      setStatus(result.developmentOtp
+        ? `Development OTP: ${result.developmentOtp}`
+        : 'A sign-in code was sent to the authorized admin email.');
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Unable to send the sign-in code.');
     } finally {

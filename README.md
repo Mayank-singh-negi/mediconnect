@@ -17,7 +17,7 @@ npm install
 npm run start:dev
 ```
 
-Set `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` to a Brevo API key and verified sender address to enable patient email OTP signup. Public registration supports only patient and doctor accounts. Admin OTP is limited to `ADMIN_LOGIN_EMAIL`; the first successful OTP verification creates that admin account if needed. The one-time `POST /auth/bootstrap-admin` flow is also restricted by `ADMIN_BOOTSTRAP_TOKEN`.
+Set `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` to a Brevo API key and verified sender address to enable patient email OTP signup and login. Patient accounts are created only after OTP verification; direct `POST /auth/register` registration and patient password login are disabled. Doctor accounts are provisioned by an admin. Admin OTP is limited to `ADMIN_LOGIN_EMAIL`; the first successful OTP verification creates that admin account if needed. The one-time `POST /auth/bootstrap-admin` flow is also restricted by `ADMIN_BOOTSTRAP_TOKEN`.
 
 ## Frontends
 

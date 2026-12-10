@@ -72,7 +72,7 @@ function NavItem({ icon: Icon, label, active }) {
         padding: "10px 14px", borderRadius: 10, cursor: "pointer",
         background: active ? c.primaryLight : "transparent",
         color: active ? c.primary : c.textMuted,
-        fontWeight: active ? 600 : 500, fontSize: 14, marginBottom: 4,
+        fontWeight: active ? 600 : 500, fontSize: 16, marginBottom: 4,
       }}
     >
       <Icon size={18} strokeWidth={1.8} />
@@ -149,31 +149,31 @@ export default function HealthRecordsVault() {
   return (
     <div style={{ display: "flex", minHeight: 760, background: c.page, fontFamily: fontBody, color: c.text }}>
       {/* Sidebar */}
-      <div style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
+      <div className="patient-dashboard-sidebar" style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 10px", marginBottom: 32 }}>
           <div style={{ width: 32, height: 32, borderRadius: 9, background: c.primary, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <FolderHeart size={16} color="#fff" strokeWidth={2} />
           </div>
-          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 19, letterSpacing: -0.3 }}>MediConnect</span>
+          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 21, letterSpacing: -0.3 }}>MediConnect</span>
         </div>
         <div style={{ flex: 1 }}>
           {navItems.map((item) => <NavItem key={item.label} {...item} />)}
         </div>
         <div style={{ marginTop: 20, padding: 14, borderRadius: 12, background: c.sageLight }}>
-          <p style={{ margin: 0, fontSize: 12.5, color: c.text, lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: 14.5, color: c.text, lineHeight: 1.5 }}>
             <strong>{recordData.length}</strong> records across <strong>{new Set(recordData.map((row) => row.condition)).size}</strong> conditions.
           </p>
         </div>
       </div>
 
       {/* Main content */}
-      <div style={{ flex: 1, padding: "32px 40px", maxWidth: 920 }}>
+      <div className="patient-dashboard-main" style={{ flex: 1, padding: "32px 40px", minWidth: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
           <div>
-            <h1 style={{ fontFamily: fontDisplay, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
+            <h1 style={{ fontFamily: fontDisplay, fontSize: 28, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
               Health records
             </h1>
-            <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 13.5 }}>
+            <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 15.5 }}>
               Every report and prescription, from any doctor, in one timeline.
             </p>
           </div>
@@ -182,14 +182,14 @@ export default function HealthRecordsVault() {
             style={{
               display: "flex", alignItems: "center", gap: 8, padding: "10px 16px",
               background: c.primary, color: "#fff", border: "none", borderRadius: 10,
-              fontSize: 13.5, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
+              fontSize: 15.5, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
             }}
           >
             <Upload size={15} /> Upload report
           </button>
         </div>
 
-        {recordLoadError && <p role="alert" style={{ color: c.amber, fontSize: 13 }}>{recordLoadError}</p>}
+        {recordLoadError && <p role="alert" style={{ color: c.amber, fontSize: 15 }}>{recordLoadError}</p>}
 
         {/* Filter chips */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 22, flexWrap: "wrap" }}>
@@ -199,7 +199,7 @@ export default function HealthRecordsVault() {
               key={cond}
               onClick={() => setFilter(cond)}
               style={{
-                padding: "6px 14px", borderRadius: 999, fontSize: 12.5, fontWeight: 500,
+                padding: "6px 14px", borderRadius: 999, fontSize: 14.5, fontWeight: 500,
                 cursor: "pointer", border: `1px solid ${filter === cond ? c.primary : c.border}`,
                 background: filter === cond ? c.primaryLight : c.surface,
                 color: filter === cond ? c.primary : c.textMuted,
@@ -214,7 +214,7 @@ export default function HealthRecordsVault() {
         <div style={{ position: "relative", paddingLeft: 28 }}>
           <div style={{ position: "absolute", left: 5, top: 6, bottom: 6, width: 1.5, background: c.border }} />
           {filtered.length === 0 && (
-            <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 13.5 }}>No health records are available for this filter.</p></Card>
+            <Card><p style={{ margin: 0, color: c.textMuted, fontSize: 15.5 }}>No health records are available for this filter.</p></Card>
           )}
           {filtered.map((rec, i) => {
             const Icon = typeIcons[rec.type] || FileText;
@@ -234,16 +234,16 @@ export default function HealthRecordsVault() {
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-                        <p style={{ margin: 0, fontSize: 14.5, fontWeight: 600 }}>{rec.title}</p>
-                        <span style={{ fontSize: 11, fontFamily: fontMono, color: c.textMuted, whiteSpace: "nowrap", marginTop: 2 }}>{rec.date}</span>
+                        <p style={{ margin: 0, fontSize: 16.5, fontWeight: 600 }}>{rec.title}</p>
+                        <span style={{ fontSize: 13, fontFamily: fontMono, color: c.textMuted, whiteSpace: "nowrap", marginTop: 2 }}>{rec.date}</span>
                       </div>
-                      <p style={{ margin: "4px 0 0", fontSize: 12.5, color: c.textMuted }}>
+                      <p style={{ margin: "4px 0 0", fontSize: 14.5, color: c.textMuted }}>
                         {rec.condition} · {rec.doctor}
                       </p>
                       <span
                         style={{
                           display: "inline-block", marginTop: 8, padding: "3px 10px", borderRadius: 999,
-                          fontSize: 11, fontWeight: 500,
+                          fontSize: 13, fontWeight: 500,
                           background: rec.source === "MediConnect" ? c.primaryLight : c.sageLight,
                           color: rec.source === "MediConnect" ? c.primary : c.sage,
                         }}
@@ -269,7 +269,7 @@ export default function HealthRecordsVault() {
         >
           <div style={{ background: c.surface, borderRadius: 16, padding: 24, width: 380, border: `1px solid ${c.border}` }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-              <p style={{ margin: 0, fontFamily: fontDisplay, fontSize: 18, fontWeight: 600 }}>Upload a report</p>
+              <p style={{ margin: 0, fontFamily: fontDisplay, fontSize: 20, fontWeight: 600 }}>Upload a report</p>
               <X size={18} color={c.textMuted} style={{ cursor: "pointer" }} onClick={() => setShowUpload(false)} />
             </div>
             <div
@@ -281,22 +281,22 @@ export default function HealthRecordsVault() {
               <Upload size={22} color={c.sage} style={{ marginBottom: 8 }} />
               <input type="file" accept=".pdf,image/*" onChange={(event) => setUploadFile(event.target.files?.[0] || null)} />
             </div>
-            <p style={{ margin: "0 0 6px", fontSize: 12, fontWeight: 600, color: c.textMuted }}>Condition / disease type</p>
-            <input value={condition} onChange={(event) => setCondition(event.target.value)} placeholder="e.g. Diabetes, Skin, Orthopedic" style={{ boxSizing: "border-box", width: "100%", padding: "9px 12px", borderRadius: 10, border: `1px solid ${c.border}`, fontSize: 13, marginBottom: 12 }} />
-            <p style={{ margin: "0 0 6px", fontSize: 12, fontWeight: 600, color: c.textMuted }}>Doctor or hospital (optional)</p>
-            <input value={externalDoctor} onChange={(event) => setExternalDoctor(event.target.value)} placeholder="If known" style={{ boxSizing: "border-box", width: "100%", padding: "9px 12px", borderRadius: 10, border: `1px solid ${c.border}`, fontSize: 13, marginBottom: 12 }} />
-            <p style={{ margin: "0 0 6px", fontSize: 12, fontWeight: 600, color: c.textMuted }}>Visit date</p>
-            <input type="date" value={visitDate} onChange={(event) => setVisitDate(event.target.value)} style={{ boxSizing: "border-box", width: "100%", padding: "9px 12px", borderRadius: 10, border: `1px solid ${c.border}`, fontSize: 13, marginBottom: 18 }} />
+            <p style={{ margin: "0 0 6px", fontSize: 14, fontWeight: 600, color: c.textMuted }}>Condition / disease type</p>
+            <input value={condition} onChange={(event) => setCondition(event.target.value)} placeholder="e.g. Diabetes, Skin, Orthopedic" style={{ boxSizing: "border-box", width: "100%", padding: "9px 12px", borderRadius: 10, border: `1px solid ${c.border}`, fontSize: 15, marginBottom: 12 }} />
+            <p style={{ margin: "0 0 6px", fontSize: 14, fontWeight: 600, color: c.textMuted }}>Doctor or hospital (optional)</p>
+            <input value={externalDoctor} onChange={(event) => setExternalDoctor(event.target.value)} placeholder="If known" style={{ boxSizing: "border-box", width: "100%", padding: "9px 12px", borderRadius: 10, border: `1px solid ${c.border}`, fontSize: 15, marginBottom: 12 }} />
+            <p style={{ margin: "0 0 6px", fontSize: 14, fontWeight: 600, color: c.textMuted }}>Visit date</p>
+            <input type="date" value={visitDate} onChange={(event) => setVisitDate(event.target.value)} style={{ boxSizing: "border-box", width: "100%", padding: "9px 12px", borderRadius: 10, border: `1px solid ${c.border}`, fontSize: 15, marginBottom: 18 }} />
             <button
               onClick={uploadRecord}
               style={{
                 width: "100%", padding: "11px 0", background: c.primary, color: "#fff",
-                border: "none", borderRadius: 10, fontSize: 13.5, fontWeight: 600, cursor: "pointer",
+                border: "none", borderRadius: 10, fontSize: 15.5, fontWeight: 600, cursor: "pointer",
               }}
             >
               Save to my records
             </button>
-            {uploadStatus && <p style={{ margin: "10px 0 0", fontSize: 12.5, color: c.amber }}>{uploadStatus}</p>}
+            {uploadStatus && <p style={{ margin: "10px 0 0", fontSize: 14.5, color: c.amber }}>{uploadStatus}</p>}
           </div>
         </div>
       )}

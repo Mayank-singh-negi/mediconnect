@@ -58,7 +58,7 @@ function NavItem({ icon: Icon, label, active }) {
         padding: "10px 14px", borderRadius: 10, cursor: "pointer",
         background: active ? c.primaryLight : "transparent",
         color: active ? c.primary : c.textMuted,
-        fontWeight: active ? 600 : 500, fontSize: 14, marginBottom: 4,
+        fontWeight: active ? 600 : 500, fontSize: 16, marginBottom: 4,
       }}
     >
       <Icon size={18} strokeWidth={1.8} />
@@ -151,12 +151,12 @@ export default function BookAppointment() {
   return (
     <div style={{ display: "flex", minHeight: 780, background: c.page, fontFamily: fontBody, color: c.text }}>
       {/* Sidebar */}
-      <div style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
+      <div className="patient-dashboard-sidebar" style={{ width: 232, padding: "28px 16px", borderRight: `1px solid ${c.border}`, background: c.surface, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 10px", marginBottom: 32 }}>
           <div style={{ width: 32, height: 32, borderRadius: 9, background: c.primary, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Stethoscope size={17} color="#fff" strokeWidth={2} />
           </div>
-          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 19, letterSpacing: -0.3 }}>MediConnect</span>
+          <span style={{ fontFamily: fontDisplay, fontWeight: 600, fontSize: 21, letterSpacing: -0.3 }}>MediConnect</span>
         </div>
         <div style={{ flex: 1 }}>
           {navItems.map((item) => <NavItem key={item.label} {...item} />)}
@@ -164,26 +164,26 @@ export default function BookAppointment() {
       </div>
 
       {/* Main content */}
-      <div style={{ flex: 1, padding: "32px 40px", maxWidth: 920 }}>
+      <div className="patient-dashboard-main" style={{ flex: 1, padding: "32px 40px", minWidth: 0 }}>
         <div style={{ marginBottom: 24 }}>
-          <h1 style={{ fontFamily: fontDisplay, fontSize: 26, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
+          <h1 style={{ fontFamily: fontDisplay, fontSize: 28, fontWeight: 600, margin: 0, letterSpacing: -0.3 }}>
             Book an appointment
           </h1>
-          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 13.5 }}>
+          <p style={{ margin: "4px 0 0", color: c.textMuted, fontSize: 15.5 }}>
             You can only book from slots your doctor has marked available.
           </p>
         </div>
 
-        {mineError && <p role="alert" style={{ color: c.amber, fontSize: 13 }}>{mineError}</p>}
+        {mineError && <p role="alert" style={{ color: c.amber, fontSize: 15 }}>{mineError}</p>}
 
         {mine.length > 0 && (
           <Card style={{ marginBottom: 22 }}>
-            <p style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 600, color: c.textMuted, textTransform: "uppercase" }}>My appointments</p>
+            <p style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 600, color: c.textMuted, textTransform: "uppercase" }}>My appointments</p>
             {mine.map((appointment) => (
               <div key={appointment.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderTop: `1px solid ${c.border}` }}>
                 <div style={{ flex: 1 }}>
-                  <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Doctor appointment</p>
-                  <p style={{ margin: "2px 0 0", fontSize: 12, color: c.textMuted }}>{appointment.status} · {appointment.reason || "No reason provided"}</p>
+                  <p style={{ margin: 0, fontSize: 15.5, fontWeight: 600 }}>Doctor appointment</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 14, color: c.textMuted }}>{appointment.status} · {appointment.reason || "No reason provided"}</p>
                 </div>
                 {appointment.status !== 'cancelled' && (
                   <button
@@ -195,7 +195,7 @@ export default function BookAppointment() {
                         setMineError(error.message);
                       }
                     }}
-                    style={{ padding: "7px 12px", borderRadius: 8, border: `1px solid ${c.border}`, background: c.surface, color: c.amber, cursor: "pointer", fontSize: 12 }}
+                    style={{ padding: "7px 12px", borderRadius: 8, border: `1px solid ${c.border}`, background: c.surface, color: c.amber, cursor: "pointer", fontSize: 14 }}
                   >
                     Cancel
                   </button>
@@ -213,14 +213,14 @@ export default function BookAppointment() {
                 <div
                   style={{
                     width: 24, height: 24, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 12, fontWeight: 600,
+                    fontSize: 14, fontWeight: 600,
                     background: step >= s.n ? c.primary : c.border,
                     color: step >= s.n ? "#fff" : c.textMuted,
                   }}
                 >
                   {step > s.n ? <Check size={13} /> : s.n}
                 </div>
-                <span style={{ fontSize: 13, fontWeight: 500, color: step >= s.n ? c.text : c.textMuted }}>{s.label}</span>
+                <span style={{ fontSize: 15, fontWeight: 500, color: step >= s.n ? c.text : c.textMuted }}>{s.label}</span>
               </div>
               {i < steps.length - 1 && <div style={{ width: 32, height: 1, background: c.border, margin: "0 4px" }} />}
             </React.Fragment>
@@ -231,14 +231,14 @@ export default function BookAppointment() {
         {step === 1 && (
           <>
             {doctorsError && <Card style={{ marginBottom: 14 }}><p role="alert" style={{ margin: 0, color: c.amber }}>{doctorsError}</p></Card>}
-            {doctorsLoading && <p style={{ color: c.textMuted, fontSize: 13 }}>Loading doctors…</p>}
+            {doctorsLoading && <p style={{ color: c.textMuted, fontSize: 15 }}>Loading doctors…</p>}
             <div style={{ display: "flex", gap: 8, marginBottom: 18, flexWrap: "wrap" }}>
               {specializations.map((s) => (
                 <button
                   key={s}
                   onClick={() => setSpecFilter(s)}
                   style={{
-                    padding: "6px 14px", borderRadius: 999, fontSize: 12.5, fontWeight: 500, cursor: "pointer",
+                    padding: "6px 14px", borderRadius: 999, fontSize: 14.5, fontWeight: 500, cursor: "pointer",
                     border: `1px solid ${specFilter === s ? c.primary : c.border}`,
                     background: specFilter === s ? c.primaryLight : c.surface,
                     color: specFilter === s ? c.primary : c.textMuted,
@@ -257,11 +257,11 @@ export default function BookAppointment() {
                       <Stethoscope size={19} color={c.primary} />
                     </div>
                     <div style={{ flex: 1 }}>
-                      <p style={{ margin: 0, fontSize: 14.5, fontWeight: 600 }}>{doc.name}</p>
-                      <p style={{ margin: "2px 0 0", fontSize: 12.5, color: c.textMuted }}>{doc.spec}</p>
+                      <p style={{ margin: 0, fontSize: 16.5, fontWeight: 600 }}>{doc.name}</p>
+                      <p style={{ margin: "2px 0 0", fontSize: 14.5, color: c.textMuted }}>{doc.spec}</p>
                       <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 4 }}>
                         <MapPin size={11} color={c.textMuted} />
-                        <span style={{ fontSize: 11.5, color: c.textMuted }}>{doc.clinic}</span>
+                        <span style={{ fontSize: 13.5, color: c.textMuted }}>{doc.clinic}</span>
                       </div>
                     </div>
                   </div>
@@ -270,7 +270,7 @@ export default function BookAppointment() {
                       onClick={() => { setSelectedDoctor(doc); setStep(2); setBookingStatus(""); }}
                       style={{
                         padding: "7px 16px", background: c.primary, color: "#fff", border: "none",
-                        borderRadius: 8, fontSize: 12.5, fontWeight: 600, cursor: "pointer",
+                        borderRadius: 8, fontSize: 14.5, fontWeight: 600, cursor: "pointer",
                       }}
                     >
                       Select
@@ -279,7 +279,7 @@ export default function BookAppointment() {
                 </Card>
               ))}
               {!doctorsLoading && !doctorsError && filteredDoctors.length === 0 && (
-                <p style={{ gridColumn: "1 / -1", color: c.textMuted, fontSize: 13 }}>
+                <p style={{ gridColumn: "1 / -1", color: c.textMuted, fontSize: 15 }}>
                   No doctors are available for this specialization.
                 </p>
               )}
@@ -295,12 +295,12 @@ export default function BookAppointment() {
                 <Stethoscope size={17} color={c.primary} />
               </div>
               <div>
-                <p style={{ margin: 0, fontSize: 14.5, fontWeight: 600 }}>{selectedDoctor.name}</p>
-                <p style={{ margin: "1px 0 0", fontSize: 12.5, color: c.textMuted }}>{selectedDoctor.spec} · {selectedDoctor.clinic}</p>
+                <p style={{ margin: 0, fontSize: 16.5, fontWeight: 600 }}>{selectedDoctor.name}</p>
+                <p style={{ margin: "1px 0 0", fontSize: 14.5, color: c.textMuted }}>{selectedDoctor.spec} · {selectedDoctor.clinic}</p>
               </div>
             </div>
 
-            <p style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600, color: c.textMuted }}>Select a date</p>
+            <p style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 600, color: c.textMuted }}>Select a date</p>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 22 }}>
               {availableDates.map((dateKey) => {
                 const date = new Date(`${dateKey}T12:00:00`);
@@ -323,15 +323,15 @@ export default function BookAppointment() {
                     background: selectedDate === dateKey ? c.primaryLight : c.surface,
                   }}
                 >
-                  <p style={{ margin: 0, fontSize: 11, color: c.textMuted }}>{date.toLocaleDateString(undefined, { weekday: "short" })}</p>
-                  <p style={{ margin: "2px 0 0", fontSize: 15, fontWeight: 600, color: selectedDate === dateKey ? c.primary : c.text }}>{date.getDate()}</p>
-                  <p style={{ margin: "2px 0 0", fontSize: 10, color: c.textMuted }}>{date.toLocaleDateString(undefined, { month: "short" })}</p>
+                  <p style={{ margin: 0, fontSize: 13, color: c.textMuted }}>{date.toLocaleDateString(undefined, { weekday: "short" })}</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 17, fontWeight: 600, color: selectedDate === dateKey ? c.primary : c.text }}>{date.getDate()}</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 12, color: c.textMuted }}>{date.toLocaleDateString(undefined, { month: "short" })}</p>
                 </div>
                 );
               })}
             </div>
 
-            <p style={{ margin: "0 0 10px", fontSize: 13, fontWeight: 600, color: c.textMuted }}>Available slots</p>
+            <p style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 600, color: c.textMuted }}>Available slots</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, marginBottom: 22 }}>
               {selectedDateSlots.map((slot) => {
                 const label = new Date(slot.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -341,7 +341,7 @@ export default function BookAppointment() {
                     key={slot.id}
                     onClick={() => setSelectedSlot(slot)}
                     style={{
-                      padding: "10px 0", borderRadius: 10, fontSize: 12.5, fontWeight: 500,
+                      padding: "10px 0", borderRadius: 10, fontSize: 14.5, fontWeight: 500,
                       fontFamily: fontMono, cursor: "pointer",
                       border: `1px solid ${isSelected ? c.primary : c.border}`,
                       background: isSelected ? c.primaryLight : c.surface,
@@ -352,20 +352,20 @@ export default function BookAppointment() {
                   </button>
                 );
               })}
-              {slotsLoading && <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 13, color: c.textMuted }}>Loading available slots…</p>}
-              {slotsError && <p role="alert" style={{ gridColumn: "1 / -1", margin: 0, fontSize: 13, color: c.amber }}>{slotsError}</p>}
+              {slotsLoading && <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 15, color: c.textMuted }}>Loading available slots…</p>}
+              {slotsError && <p role="alert" style={{ gridColumn: "1 / -1", margin: 0, fontSize: 15, color: c.amber }}>{slotsError}</p>}
               {!slotsLoading && !slotsError && slots.length === 0 && (
-                <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 13, color: c.textMuted }}>No future slots are available from this doctor.</p>
+                <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 15, color: c.textMuted }}>No future slots are available from this doctor.</p>
               )}
               {!slotsLoading && !slotsError && slots.length > 0 && selectedDateSlots.length === 0 && (
-                <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 13, color: c.textMuted }}>No slots are available on this date.</p>
+                <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 15, color: c.textMuted }}>No slots are available on this date.</p>
               )}
             </div>
 
             <div style={{ display: "flex", gap: 10 }}>
               <button
                 onClick={() => setStep(1)}
-                style={{ padding: "10px 18px", borderRadius: 10, border: `1px solid ${c.border}`, background: c.surface, fontSize: 13, fontWeight: 500, cursor: "pointer" }}
+                style={{ padding: "10px 18px", borderRadius: 10, border: `1px solid ${c.border}`, background: c.surface, fontSize: 15, fontWeight: 500, cursor: "pointer" }}
               >
                 Back
               </button>
@@ -390,13 +390,13 @@ export default function BookAppointment() {
                 style={{
                   flex: 1, padding: "10px 18px", borderRadius: 10, border: "none",
                   background: selectedSlot ? c.primary : c.border, color: selectedSlot ? "#fff" : c.textMuted,
-                  fontSize: 13, fontWeight: 600, cursor: selectedSlot ? "pointer" : "not-allowed",
+                  fontSize: 15, fontWeight: 600, cursor: selectedSlot ? "pointer" : "not-allowed",
                 }}
               >
                 Continue
               </button>
             </div>
-            {bookingStatus && <p style={{ margin: "12px 0 0", color: c.amber, fontSize: 12.5 }}>{bookingStatus}</p>}
+            {bookingStatus && <p style={{ margin: "12px 0 0", color: c.amber, fontSize: 14.5 }}>{bookingStatus}</p>}
           </Card>
         )}
 
@@ -406,31 +406,31 @@ export default function BookAppointment() {
             <div style={{ width: 56, height: 56, borderRadius: "50%", background: c.sageLight, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px" }}>
               <Check size={26} color={c.sage} strokeWidth={2.5} />
             </div>
-            <h2 style={{ fontFamily: fontDisplay, fontSize: 21, fontWeight: 600, margin: "0 0 6px" }}>Appointment booked</h2>
-            <p style={{ margin: "0 0 22px", fontSize: 13.5, color: c.textMuted }}>
+            <h2 style={{ fontFamily: fontDisplay, fontSize: 23, fontWeight: 600, margin: "0 0 6px" }}>Appointment booked</h2>
+            <p style={{ margin: "0 0 22px", fontSize: 15.5, color: c.textMuted }}>
               You'll get a reminder before your visit.
             </p>
             <div style={{ background: c.page, borderRadius: 12, padding: 18, textAlign: "left", marginBottom: 22 }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
-                <span style={{ fontSize: 12.5, color: c.textMuted }}>Doctor</span>
-                <span style={{ fontSize: 12.5, fontWeight: 600 }}>{selectedDoctor.name}</span>
+                <span style={{ fontSize: 14.5, color: c.textMuted }}>Doctor</span>
+                <span style={{ fontSize: 14.5, fontWeight: 600 }}>{selectedDoctor.name}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
-                <span style={{ fontSize: 12.5, color: c.textMuted }}>Date</span>
-                <span style={{ fontSize: 12.5, fontWeight: 600, fontFamily: fontMono }}>
+                <span style={{ fontSize: 14.5, color: c.textMuted }}>Date</span>
+                <span style={{ fontSize: 14.5, fontWeight: 600, fontFamily: fontMono }}>
                   {new Date(selectedSlot.startTime).toLocaleDateString()}
                 </span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span style={{ fontSize: 12.5, color: c.textMuted }}>Time</span>
-                <span style={{ fontSize: 12.5, fontWeight: 600, fontFamily: fontMono }}>
+                <span style={{ fontSize: 14.5, color: c.textMuted }}>Time</span>
+                <span style={{ fontSize: 14.5, fontWeight: 600, fontFamily: fontMono }}>
                   {new Date(selectedSlot.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
             </div>
             <button
               onClick={() => { setStep(1); setSelectedDoctor(null); setSelectedSlot(null); }}
-              style={{ padding: "10px 20px", borderRadius: 10, border: "none", background: c.primary, color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+              style={{ padding: "10px 20px", borderRadius: 10, border: "none", background: c.primary, color: "#fff", fontSize: 15, fontWeight: 600, cursor: "pointer" }}
             >
               Back to overview
             </button>

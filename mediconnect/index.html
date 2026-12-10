@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=auth2" />
+    <link rel="stylesheet" href="/styles.css?v=layout3" />
   </head>
   <body>
     <video class="site-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
@@ -461,7 +461,6 @@
           <div class="role-tabs" role="tablist" aria-label="Login role">
             <button class="role-tab is-active" type="button" role="tab" aria-selected="true" data-role-tab="patient">Patient</button>
             <button class="role-tab" type="button" role="tab" aria-selected="false" data-role-tab="doctor">Doctor</button>
-            <button class="role-tab" type="button" role="tab" aria-selected="false" data-role-tab="admin">Admin</button>
           </div>
           <form class="auth-form role-form is-active" data-role-form="patient" data-auth-form="login">
             <label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="username" required /></label>
@@ -472,11 +471,6 @@
             <label>Password<input type="password" name="password" placeholder="Your password" autocomplete="current-password" minlength="6" required /></label>
             <label>Doctor ID<input type="text" name="uniqueDoctorId" placeholder="DOC-XXXXXXX" autocomplete="off" required /></label>
             <button class="button button-primary" type="submit">Log in as doctor <span aria-hidden="true">↗</span></button>
-          </form>
-          <form class="auth-form role-form" data-role-form="admin" data-auth-form="login" hidden>
-            <label>Admin email<input type="email" name="email" placeholder="admin@mediconnect.health" autocomplete="username" required /></label>
-            <label>Password<input type="password" name="password" placeholder="Your password" autocomplete="current-password" minlength="6" required /></label>
-            <button class="button button-primary" type="submit">Log in as admin <span aria-hidden="true">↗</span></button>
           </form>
           <p class="auth-status" data-form-status role="status" aria-live="polite">Patient login keeps your care history in context.</p>
         </div>
