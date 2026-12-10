@@ -679,7 +679,7 @@ export default function App() {
     );
   };
 
-  const handleRunAIQuery = (questionText) => {
+  const handleRunAIQuery = (questionText = aiQuestion) => {
     const query = (questionText ?? aiQuestion).trim();
     if (!query) return;
     setAiQuestion(query);
