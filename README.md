@@ -4,7 +4,7 @@ The repository contains three apps: the NestJS API at the repository root, the p
 
 ## Backend
 
-For Docker Compose, copy `.env.example` to `.env`, replace the placeholder secrets, then start the services:
+For Docker Compose, copy `.env.example` to `.env`, set the required database password and random JWT/bootstrap secrets, then start the services:
 
 ```bash
 docker compose up --build

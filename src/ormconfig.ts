@@ -18,6 +18,14 @@ import { AdminLoginOtp } from './entities/admin-login-otp.entity';
 
 const useSqlite = process.env.DB_TYPE === 'sqlite' || !process.env.DB_HOST;
 
+const getPostgresPassword = () => {
+  const password = process.env.DB_PASSWORD;
+  if (!password) {
+    throw new Error('DB_PASSWORD must be configured when using PostgreSQL');
+  }
+  return password;
+};
+
 const config: DataSourceOptions = useSqlite
   ? {
       type: 'sqlite',
@@ -47,7 +55,7 @@ const config: DataSourceOptions = useSqlite
       host: process.env.DB_HOST ?? 'localhost',
       port: parseInt(process.env.DB_PORT ?? '5432', 10),
       username: process.env.DB_USER ?? 'postgres',
-      password: process.env.DB_PASSWORD ?? 'postgres',
+      password: getPostgresPassword(),
       database: process.env.DB_NAME ?? 'mediconnect',
       entities: [
         User,
